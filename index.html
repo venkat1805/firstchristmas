@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>our first christmas ♡</title>
+<meta name="theme-color" content="#ffdfe4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fff8f0;--pink:#ef7d8f;--pinkD:#d33a52;--pinkL:#ffdfe4;--peach:#ffe3b0;--mint:#c4e8d2;--lav:#d4e8fa;--sun:#ffd96b;--ink:#3b2430;--hand:'Caveat','Segoe Print','Bradley Hand','Comic Sans MS',cursive}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:'Fredoka','Trebuchet MS',system-ui,sans-serif;color:var(--ink);overflow:hidden;
+  background:radial-gradient(circle at 12% 8%,#ffe1e6 0,transparent 46%),radial-gradient(circle at 92% 18%,#e4f3ea 0,transparent 42%),radial-gradient(circle at 55% 105%,#dff0fb 0,transparent 52%),var(--cream)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(rgba(47,125,91,.16) 2px,transparent 2.5px);background-size:34px 34px}
+
+
+/* progress hearts */
+#dots{position:fixed;top:60px;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:20;pointer-events:none}
+#dots i{font-style:normal;font-size:16px;color:#fff;-webkit-text-stroke:0;text-shadow:0 0 0 var(--ink);transition:.4s;filter:drop-shadow(0 1px 0 var(--ink)) drop-shadow(0 -1px 0 var(--ink)) drop-shadow(1px 0 0 var(--ink)) drop-shadow(-1px 0 0 var(--ink));opacity:.7}
+#dots i.on{color:var(--pinkD);transform:scale(1.45);opacity:1}
+
+/* screens */
+.screen{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;display:none;opacity:0;transform:translateY(26px) scale(.985);transition:opacity .55s ease,transform .55s ease;z-index:5;-webkit-overflow-scrolling:touch}
+.screen.show{display:block}.screen.in{opacity:1;transform:none}
+.wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2vh,18px);padding:92px 20px 40px;text-align:center;position:relative}
+
+/* buttons */
+.btn{font:700 1.15rem 'Fredoka',sans-serif;background:var(--pinkD);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:13px 28px;box-shadow:0 5px 0 var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s,filter .2s;text-shadow:0 2px 0 rgba(59,36,48,.35)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ink)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn.alt{background:#fff;color:var(--ink);text-shadow:none}
+.btn.mint{background:var(--mint);color:var(--ink);text-shadow:none}
+.btn[disabled]{opacity:.5;filter:grayscale(.4);cursor:not-allowed;transform:none;box-shadow:0 5px 0 var(--ink)}
+:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+
+/* hero */
+.chip{display:inline-block;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:5px 16px;font-weight:600;font-size:.95rem;box-shadow:0 3px 0 var(--ink)}
+.outline{color:#e04a62;text-shadow:-3px -3px 0 var(--ink),3px -3px 0 var(--ink),-3px 3px 0 var(--ink),3px 3px 0 var(--ink),0 -3px 0 var(--ink),0 3px 0 var(--ink),-3px 0 0 var(--ink),3px 0 0 var(--ink),0 9px 0 var(--ink)}
+.big{font-weight:700;font-size:clamp(3rem,min(15vw,11.5vh),8rem);line-height:.88;margin:0;letter-spacing:-.01em}
+.big .l1{display:block;transform:rotate(-3deg)}
+.big .l2{display:block;color:#5fbf8b;transform:rotate(2deg);margin-top:.06em}
+.hand{font-family:var(--hand);font-weight:700}
+.since{font-size:clamp(1.9rem,min(7vw,6vh),3.4rem);line-height:1;margin:.1em 0 0;color:var(--pinkD)}
+.sub{max-width:38ch;margin:0;font-size:1.05rem;opacity:.85}
+.can{width:clamp(90px,min(34vw,19vh),200px);filter:drop-shadow(0 8px 0 rgba(59,36,48,.18));animation:bob 4s ease-in-out infinite;overflow:visible}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(4deg)}}
+.fizz circle{fill:#fff;stroke:var(--ink);stroke-width:2.5;animation:fz 2.4s ease-in infinite}
+.fizz circle:nth-child(2){animation-delay:.6s}.fizz circle:nth-child(3){animation-delay:1.2s}.fizz circle:nth-child(4){animation-delay:1.8s}.fizz circle:nth-child(5){animation-delay:.3s}
+@keyframes fz{0%{transform:translate(0,0) scale(.4);opacity:0}20%{opacity:1}100%{transform:translate(var(--dx,8px),-64px) scale(1);opacity:0}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chips .chip:nth-child(1){background:var(--mint)}.chips .chip:nth-child(2){background:var(--sun)}.chips .chip:nth-child(3){background:var(--lav)}
+
+/* polaroids */
+.polaroid{margin:0;background:#fff;padding:9px 9px 6px;border:3px solid var(--ink);border-radius:8px;box-shadow:0 6px 0 var(--ink);width:var(--pw,140px);position:relative;transition:transform .3s}
+.polaroid::before{content:"";position:absolute;top:-13px;left:50%;width:64px;height:20px;margin-left:-32px;background:rgba(255,224,138,.85);transform:rotate(-4deg);border:2px dashed rgba(59,36,48,.25)}
+.polaroid:hover{transform:rotate(0) scale(1.06)!important}
+.ph{aspect-ratio:1/1;background:linear-gradient(135deg,var(--pinkL),var(--lav));overflow:hidden;border-radius:4px;border:2px solid rgba(59,36,48,.18);position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.missing::after{content:"♡";position:absolute;inset:0;display:grid;place-items:center;font-size:2.6rem;color:var(--pinkD);opacity:.8}
+.polaroid figcaption{font:700 1.3rem var(--hand);text-align:center;margin-top:4px}
+.polRow{display:flex;justify-content:center;gap:0;margin-top:14px}
+.polRow .polaroid{--pw:min(30vw,128px);margin:0 -6px}
+.polaroid.a{transform:rotate(-7deg)}.polaroid.b{transform:rotate(5deg) translateY(10px)}.polaroid.c{transform:rotate(-3deg)}.polaroid.d{transform:rotate(7deg) translateY(6px)}
+.side{display:none}
+@media(min-width:960px){
+  .polRow{display:none}
+  .side{display:block;position:absolute;--pw:clamp(130px,13vw,185px)}
+  .side.s1{left:7%;top:14%}.side.s2{left:15%;bottom:11%}.side.s3{right:8%;top:12%}.side.s4{right:15%;bottom:10%}
+}
+
+/* envelope */
+.env{width:min(82vw,340px);cursor:pointer;transition:transform .7s ease,opacity .6s;overflow:visible}
+.env svg{width:100%;height:auto;overflow:visible;display:block;filter:drop-shadow(0 8px 0 rgba(59,36,48,.2))}
+.env .paper{transition:transform 1s cubic-bezier(.3,1.25,.5,1) .35s}
+.env .flapC{transition:opacity .25s .1s}.env .flapO{opacity:0;transition:opacity .2s .2s}
+.env.open .paper{transform:translateY(-95px)}
+.env.open .flapC{opacity:0}.env.open .flapO{opacity:1}
+.env.gone{transform:translateY(90px) scale(.7);opacity:0;pointer-events:none;position:absolute}
+.tap{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.note{display:none;position:relative;width:min(90vw,470px);background:#fffaf0;border:4px solid var(--ink);border-radius:14px;box-shadow:0 8px 0 var(--ink);padding:44px 30px 30px;text-align:left;
+  background-image:repeating-linear-gradient(transparent 0 33px,rgba(211,58,82,.18) 33px 34px);transform:rotate(-1.4deg)}
+.note.on{display:block;animation:pop .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{transform:scale(.4) rotate(-12deg);opacity:0}to{transform:rotate(-1.4deg);opacity:1}}
+.note::before{content:"";position:absolute;top:-16px;left:50%;width:100px;height:28px;margin-left:-50px;background:rgba(255,143,177,.8);transform:rotate(3deg);border:2px dashed rgba(59,36,48,.3)}
+.note p{margin:0 0 8px;font:700 clamp(1.45rem,5.2vw,1.95rem)/34px var(--hand);min-height:34px}
+.note p+p{margin-top:0}
+.note .sig{text-align:right;font-size:clamp(2.1rem,7vw,2.8rem);color:var(--pinkD);margin-top:14px}
+.cursor::after{content:"|";animation:blink .7s steps(1) infinite;color:var(--pinkD)}
+@keyframes blink{50%{opacity:0}}
+.sticker{position:absolute;right:-18px;top:-34px;width:62px;transform:rotate(14deg)}
+.after{opacity:0;transform:translateY(12px);transition:.6s;pointer-events:none}.after.on{opacity:1;transform:none;pointer-events:auto}
+
+/* invite */
+h2{margin:0;font-size:clamp(1.9rem,6.5vw,3.1rem);line-height:1.15}
+.free{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;justify-content:center}
+.pill{font:700 clamp(1.3rem,5vw,2rem) 'Fredoka',sans-serif;background:var(--sun);color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:6px 18px;box-shadow:0 5px 0 var(--ink);cursor:pointer;transform:rotate(-2deg);transition:.15s}
+.pill:hover{transform:rotate(1deg) translateY(-2px)}
+.pill.set{background:var(--mint)}
+.pill:not(.set){animation:pulse 1.8s ease-in-out infinite}
+.reveal{display:none;flex-direction:column;align-items:center;gap:14px}.reveal.on{display:flex;animation:up .6s ease}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.times{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;max-width:430px}
+.time{font:600 1.05rem 'Fredoka',sans-serif;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:7px 16px;cursor:pointer;box-shadow:0 3px 0 var(--ink);transition:.12s;color:var(--ink)}
+.time:hover{transform:translateY(-2px)}
+.time.sel{background:var(--pinkD);color:#fff}
+.btnRow{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:center;min-height:64px}
+#noBtn{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+
+/* calendar modal */
+#calModal{position:fixed;inset:0;z-index:40;display:none;place-items:center;background:rgba(59,36,48,.45);backdrop-filter:blur(4px);padding:18px}
+#calModal.on{display:grid}
+.cal{width:min(94vw,390px);background:var(--cream);border:4px solid var(--ink);border-radius:26px;box-shadow:0 9px 0 var(--ink);padding:18px 16px 16px;animation:pop2 .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop2{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+.cal.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.calH{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.calH b{font-size:1.3rem}
+.nav{width:40px;height:40px;border-radius:50%;border:3px solid var(--ink);background:#fff;font:700 1.3rem 'Fredoka',sans-serif;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.nav:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.dow{font-weight:700;font-size:.8rem;opacity:.55;padding:4px 0}
+.day{aspect-ratio:1/1;border:0;border-radius:12px;background:transparent;font:500 1rem 'Fredoka',sans-serif;color:var(--ink);opacity:.32;cursor:not-allowed;position:relative;padding:0}
+.day.blank{visibility:hidden}
+.day.ok{opacity:1;background:var(--pinkD);color:#fff;font-weight:700;border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);cursor:pointer;animation:pulse 1.4s ease-in-out infinite}
+.day.ok small{position:absolute;left:0;right:0;bottom:-1px;font-size:.55rem;font-weight:600;letter-spacing:.02em}
+.calF{margin:12px 2px 0;font-size:.9rem;text-align:center;opacity:.8}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,40px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px;font-weight:600;z-index:60;opacity:0;transition:.35s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* menu */
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;width:min(94vw,560px)}
+.act{position:relative;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:18px 12px 16px;box-shadow:0 6px 0 var(--ink);cursor:pointer;transition:.18s;font-family:inherit;color:var(--ink);text-align:center}
+.act:nth-child(1){transform:rotate(-2deg)}.act:nth-child(2){transform:rotate(1.5deg)}.act:nth-child(3){transform:rotate(1.5deg)}.act:nth-child(4){transform:rotate(-2deg)}
+.act:nth-child(3){transform:rotate(-1deg)}.act:nth-child(4){transform:rotate(1.5deg)}.act:nth-child(5){transform:rotate(-1.5deg)}.act:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 8px)}
+.act:hover{transform:translateY(-4px) rotate(0)}
+.act .em{font-size:2.8rem;display:block;line-height:1.1}
+.act b{display:block;font-size:1.15rem;margin-top:6px}
+.act span.d{display:block;font-size:.85rem;opacity:.75;margin-top:4px;line-height:1.25}
+.act .ck{position:absolute;top:-12px;right:-10px;width:34px;height:34px;border-radius:50%;background:var(--mint);border:3px solid var(--ink);display:grid;place-items:center;font-weight:700;transform:scale(0);transition:.25s cubic-bezier(.3,1.8,.5,1)}
+.act.sel{background:var(--pinkL);box-shadow:0 6px 0 var(--pinkD);border-color:var(--ink)}
+.act.sel .ck{transform:scale(1)}
+
+/* ticket */
+.ticket{display:flex;width:min(94vw,520px);background:#fffaf0;border:4px solid var(--ink);border-radius:20px;box-shadow:0 9px 0 var(--ink);position:relative;text-align:left;transform:rotate(-1deg)}
+.ticket .main{flex:1;padding:22px 20px 20px;border-right:4px dashed var(--ink);position:relative}
+.ticket .main::before,.ticket .main::after{content:"";position:absolute;right:-18px;width:32px;height:32px;border-radius:50%;background:var(--cream);border:4px solid var(--ink)}
+.ticket .main::before{top:-20px;clip-path:inset(50% 0 0 0)}.ticket .main::after{bottom:-20px;clip-path:inset(0 0 50% 0)}
+.ticket h3{margin:0;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:var(--pinkD)}
+.ticket .who{font:700 2.4rem var(--hand);line-height:1;margin:4px 0 6px}
+.ticket .when{font-weight:600;font-size:1.1rem;background:var(--sun);display:inline-block;padding:3px 12px;border-radius:10px;border:2px solid var(--ink);margin-bottom:10px}
+.ticket ul{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-weight:500;font-size:1.1rem}
+.strip{width:92px;padding:12px 10px;background:#fff;display:flex;flex-direction:column;gap:7px;align-items:center;border-radius:0 16px 16px 0}
+.strip .ph{width:100%}
+.strip small{font:700 1rem var(--hand);margin-top:-2px}
+
+/* end */
+.cd{font-size:1.1rem;background:#fff;border:3px solid var(--ink);padding:8px 18px;border-radius:16px;box-shadow:0 4px 0 var(--ink);font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:55;width:100%;height:100%}
+.burst{position:fixed;pointer-events:none;z-index:58;font-size:20px;animation:burst 1s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(1.3) rotate(var(--r));opacity:0}}
+@media(max-width:420px){.ticket .who{font-size:2rem}.strip{width:78px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}.bub{display:none}}
+
+/* ───── christmas layer ───── */
+#garland{position:fixed;top:0;left:0;right:0;height:58px;z-index:30;pointer-events:none}
+#garland svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bulb{position:absolute;width:12px;height:17px;border-radius:50% 50% 55% 55%;border:2px solid var(--ink);background:var(--c);box-shadow:0 0 8px 2px var(--g);animation:tw 2.6s ease-in-out infinite}
+.bulb::before{content:"";position:absolute;top:-7px;left:50%;width:6px;height:6px;margin-left:-3px;background:#5a5560;border:2px solid var(--ink);border-bottom:0;border-radius:2px 2px 0 0}
+@keyframes tw{0%,100%{filter:brightness(.95);box-shadow:0 0 6px 1px var(--g)}50%{filter:brightness(1.3);box-shadow:0 0 16px 6px var(--g)}}
+#flakes{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.flake{position:absolute;top:-24px;border-radius:50%;background:radial-gradient(circle,#fff 0,#fff 55%,rgba(255,255,255,.4) 100%);box-shadow:0 0 5px 1px rgba(120,170,215,.75);animation:fall linear infinite}
+.flake.g{border-radius:0;background:none;box-shadow:none;color:#fff;text-shadow:0 0 3px #6fa6d6,0 0 1px #6fa6d6;line-height:1}
+@keyframes fall{0%{transform:translate3d(0,-6vh,0) rotate(0)}100%{transform:translate3d(var(--sx,30px),108vh,0) rotate(300deg)}}
+#drift{position:fixed;left:0;right:0;bottom:0;height:56px;z-index:1;pointer-events:none}
+#drift svg{width:100%;height:100%;display:block}
+.tw1{animation:tw2 2s ease-in-out infinite}.tw2{animation:tw2 2.7s ease-in-out infinite .6s}.tw3{animation:tw2 3.1s ease-in-out infinite 1.1s}
+@keyframes tw2{0%,100%{opacity:.35}50%{opacity:1}}
+.deco{position:absolute;pointer-events:none;width:46px;filter:drop-shadow(0 2px 0 rgba(59,36,48,.25))}
+.night{font:700 clamp(1.7rem,6vw,2.4rem)/1.1 var(--hand);color:var(--pinkD);max-width:19ch;margin:0}
+.big .l1{color:#e04a62}
+#yesBtn{transition:font-size .3s cubic-bezier(.3,1.6,.5,1),padding .3s,transform .12s,box-shadow .12s}
+.btnRow{flex-direction:row}
+@media(max-width:560px){.btnRow{flex-direction:column}}
+
+/* present */
+#s6 .wrap{justify-content:flex-start}
+.gift{cursor:pointer;width:min(72vw,320px);margin-top:6vh;position:relative;transition:transform .5s,opacity .6s}
+.gift svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 10px 0 rgba(59,36,48,.18));animation:bob 3.2s ease-in-out infinite}
+.gift .lid{transition:transform .9s cubic-bezier(.3,1.3,.5,1),opacity .6s .3s;transform-box:fill-box;transform-origin:50% 100%}
+.gift.open .lid{transform:translateY(-150px) rotate(-16deg);opacity:0}
+.gift.open{transform:scale(.85);opacity:0;pointer-events:none}
+.gift.gone{display:none}
+.pres{display:none;width:min(1180px,100%)}.pres.on{display:block;animation:up .9s ease}
+.pHead{margin:0 0 6px;font-size:clamp(2.2rem,8vw,4.2rem)}
+.pGrid{display:grid;grid-template-columns:1fr minmax(0,1.3fr) 1fr;gap:26px;align-items:start;margin-top:18px}
+.col{display:flex;flex-direction:column;gap:30px;align-items:center;position:relative;padding-top:10px}
+.pc{display:flex;flex-direction:column;align-items:center;gap:20px}
+.art{background:#fffdf6;border:4px solid var(--ink);border-radius:10px;box-shadow:0 9px 0 var(--ink);padding:14px;transform:rotate(-1deg);position:relative;width:100%}
+.art::before{content:"";position:absolute;top:-15px;left:50%;width:96px;height:26px;margin-left:-48px;background:rgba(211,58,82,.55);transform:rotate(3deg);border:2px dashed rgba(59,36,48,.3)}
+.art .ph{aspect-ratio:auto;background:transparent;border:0;border-radius:4px}
+.art .ph img{height:auto;object-fit:contain}
+.art .ph.missing{aspect-ratio:3/4;border:3px dashed rgba(59,36,48,.35);display:grid;place-items:center;text-align:center;padding:14px}
+.art .ph.missing::after{content:"your bouquet drawing goes here\A (photos/image9.png)";white-space:pre;position:static;font:700 1.3rem/1.3 var(--hand);color:var(--pinkD);opacity:1;font-size:1.3rem}
+.cap{font:700 clamp(1.6rem,4.6vw,2.2rem)/1.1 var(--hand);color:var(--pinkD);margin:0;max-width:22ch}
+.sticky{background:#fff3a8;border:3px solid var(--ink);padding:14px 16px 16px;box-shadow:0 5px 0 var(--ink);font:700 1.55rem/1.12 var(--hand);transform:rotate(var(--r,-2deg));max-width:250px;position:relative;text-align:left}
+.sticky.pink{background:#ffd3da}.sticky.green{background:#cdeedb}
+.sticky::before{content:"";position:absolute;top:-11px;left:50%;width:54px;height:18px;margin-left:-27px;background:rgba(255,255,255,.7);border:2px dashed rgba(59,36,48,.25);transform:rotate(-3deg)}
+.pRow{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.pRow .polaroid{--pw:min(34vw,150px)}
+@media(max-width:899px){
+  .pGrid{display:flex;flex-direction:column;gap:30px}
+  .pc{order:-1}
+  .col{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:26px 14px}
+  .col .polaroid{--pw:min(42vw,200px)}
+  .sticky{max-width:300px}
+}
+@media(min-width:900px){.col .polaroid{--pw:clamp(140px,15vw,200px)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="holly" viewBox="0 0 80 60"><path d="M40 34C28 12 8 12 3 20C10 33 27 43 40 34Z" fill="#2f8f63" stroke="#3b2430" stroke-width="3.5" stroke-linejoin="round"/><path d="M40 34C52 12 72 12 77 20C70 33 53 43 40 34Z" fill="#3aa673" stroke="#3b2430" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle cx="33" cy="40" r="7.5" fill="#d33a52" stroke="#3b2430" stroke-width="3"/><circle cx="47" cy="40" r="7.5" fill="#d33a52" stroke="#3b2430" stroke-width="3"/><circle cx="40" cy="48" r="7.5" fill="#e04a62" stroke="#3b2430" stroke-width="3"/><circle cx="37.5" cy="45.5" r="2" fill="#fff"/></symbol>
+  <symbol id="star" viewBox="0 0 60 60"><polygon points="30,4 37,22 56,23 41,35 46,54 30,43 14,54 19,35 4,23 23,22" fill="#ffd96b" stroke="#3b2430" stroke-width="3.5" stroke-linejoin="round"/></symbol>
+  <symbol id="candy" viewBox="0 0 80 140"><path d="M30 132V52Q30 16 56 16Q74 16 74 38" fill="none" stroke="#3b2430" stroke-width="24" stroke-linecap="round"/><path d="M30 132V52Q30 16 56 16Q74 16 74 38" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round"/><path d="M30 130V52Q30 16 56 16Q74 16 74 36" fill="none" stroke="#d33a52" stroke-width="17" stroke-dasharray="9 11" stroke-dashoffset="2"/></symbol>
+  <symbol id="orn" viewBox="0 0 60 70"><rect x="23" y="2" width="14" height="10" rx="3" fill="#ffd96b" stroke="#3b2430" stroke-width="3"/><circle cx="30" cy="42" r="23" fill="#d33a52" stroke="#3b2430" stroke-width="3.5"/><path d="M15 36Q18 24 30 22" stroke="#fff" stroke-opacity=".7" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M10 46Q30 58 50 46" stroke="#ffd96b" stroke-width="5" fill="none"/></symbol>
+</defs></svg>
+
+<div id="flakes"></div>
+<div id="drift"><svg viewBox="0 0 400 56" preserveAspectRatio="none"><path d="M0 30Q50 8 100 28T200 26T300 28T400 24V56H0Z" fill="#fff" stroke="#3b2430" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div>
+<div id="garland"></div>
+<div id="dots"></div>
+
+<!-- 0 · HERO -->
+<section class="screen" id="s0"><div class="wrap">
+  <span class="chip">🎄 a tiny christmas website, just for you</span>
+  <svg class="can" viewBox="0 0 240 300" aria-label="a little christmas tree with presents">
+    <ellipse cx="120" cy="284" rx="104" ry="13" fill="#fff" stroke="#3b2430" stroke-width="3.5"/>
+    <rect x="106" y="226" width="28" height="30" rx="4" fill="#a8693f" stroke="#3b2430" stroke-width="4"/>
+    <path d="M120 126L46 226Q120 242 194 226Z" fill="#2c8a60" stroke="#3b2430" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M120 78L64 166Q120 180 176 166Z" fill="#34a06f" stroke="#3b2430" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M120 36L80 118Q120 130 160 118Z" fill="#3fb67e" stroke="#3b2430" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M86 112Q120 128 156 112" stroke="#ffd96b" stroke-width="3" fill="none" stroke-dasharray="1 9" stroke-linecap="round"/>
+    <polygon points="120,6 127,24 146,25 131,37 137,56 120,45 103,56 109,37 94,25 113,24" fill="#ffd96b" stroke="#3b2430" stroke-width="4" stroke-linejoin="round" class="tw1"/>
+    <circle cx="104" cy="92" r="7" fill="#d33a52" stroke="#3b2430" stroke-width="3"/><circle cx="140" cy="104" r="6" fill="#ffd96b" stroke="#3b2430" stroke-width="3" class="tw2"/>
+    <circle cx="92" cy="150" r="8" fill="#ffd96b" stroke="#3b2430" stroke-width="3" class="tw1"/><circle cx="130" cy="148" r="7" fill="#d33a52" stroke="#3b2430" stroke-width="3"/><circle cx="158" cy="160" r="6" fill="#bfe0ff" stroke="#3b2430" stroke-width="3" class="tw3"/>
+    <circle cx="72" cy="208" r="8" fill="#d33a52" stroke="#3b2430" stroke-width="3"/><circle cx="116" cy="204" r="7" fill="#bfe0ff" stroke="#3b2430" stroke-width="3" class="tw2"/><circle cx="162" cy="210" r="8" fill="#ffd96b" stroke="#3b2430" stroke-width="3" class="tw3"/>
+    <g><rect x="24" y="242" width="52" height="40" rx="5" fill="#d33a52" stroke="#3b2430" stroke-width="4"/><rect x="45" y="242" width="10" height="40" fill="#fff" stroke="#3b2430" stroke-width="3"/><path d="M50 242Q34 224 30 236Q34 246 50 242Q66 224 70 236Q66 246 50 242Z" fill="#fff" stroke="#3b2430" stroke-width="3"/></g>
+    <g><rect x="164" y="250" width="50" height="32" rx="5" fill="#ffd96b" stroke="#3b2430" stroke-width="4"/><rect x="183" y="250" width="10" height="32" fill="#2f8f63" stroke="#3b2430" stroke-width="3"/><path d="M188 250Q174 234 170 244Q174 254 188 250Q202 234 206 244Q202 254 188 250Z" fill="#2f8f63" stroke="#3b2430" stroke-width="3"/></g>
+  </svg>
+  <h1 class="big outline"><span class="l1">our first</span><span class="l2">christmas</span></h1>
+  <p class="since hand">together, ammu ♡</p>
+  <p class="sub">(and seven months of you. still not over it)</p>
+  <div class="chips" id="heroChips"></div>
+  <button class="btn" data-go="1">open your letter 💌</button>
+  <div class="polRow">
+    <figure class="polaroid a"><div class="ph" data-photo="1"></div><figcaption>us ♡</figcaption></figure>
+    <figure class="polaroid b"><div class="ph" data-photo="2"></div><figcaption>my favourite</figcaption></figure>
+    <figure class="polaroid c"><div class="ph" data-photo="3"></div><figcaption>cutie</figcaption></figure>
+  </div>
+  <figure class="polaroid a side s1"><div class="ph" data-photo="1"></div><figcaption>us ♡</figcaption><svg class="deco" style="right:-16px;top:-22px;width:56px" viewBox="0 0 80 60"><use href="#holly"/></svg></figure>
+  <figure class="polaroid d side s2"><div class="ph" data-photo="2"></div><figcaption>my favourite</figcaption></figure>
+  <figure class="polaroid b side s3"><div class="ph" data-photo="3"></div><figcaption>cutie</figcaption><svg class="deco" style="left:-18px;bottom:-14px;width:44px" viewBox="0 0 60 60"><use href="#star"/></svg></figure>
+  <figure class="polaroid c side s4"><div class="ph" data-photo="4"></div><figcaption>my person</figcaption></figure>
+</div></section>
+
+<!-- 1 · LETTER -->
+<section class="screen" id="s1"><div class="wrap">
+  <span class="chip" id="noteChip">psst… santa dropped off a letter 💌</span>
+  <div class="env" id="env" role="button" tabindex="0" aria-label="open the envelope">
+    <svg viewBox="0 -70 300 290">
+      <path class="flapO" d="M4 40L150-52L296 40Z" fill="#e8677c" stroke="#3b2430" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="4" y="40" width="292" height="170" rx="12" fill="#f08a9b" stroke="#3b2430" stroke-width="4"/>
+      <g class="paper"><rect x="26" y="58" width="248" height="140" rx="6" fill="#fffaf0" stroke="#3b2430" stroke-width="4"/>
+        <path d="M46 88h208M46 112h208M46 136h150" stroke="#d33a52" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/></g>
+      <path d="M4 52L4 198Q4 210 16 210H284Q296 210 296 198V52L150 152Z" fill="#e0556d" stroke="#3b2430" stroke-width="4" stroke-linejoin="round"/>
+      <g class="flapC"><path d="M4 40L150 140L296 40Q296 40 284 40H16Q4 40 4 40Z" fill="#ee7a8c" stroke="#3b2430" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="150" cy="128" r="24" fill="#ffd96b" stroke="#3b2430" stroke-width="4"/><text x="150" y="138" text-anchor="middle" font-size="28" fill="#d33a52">♥</text></g>
+    </svg>
+  </div>
+  <p class="hand tap" id="tapHint" style="font-size:1.8rem;margin:0;color:var(--pinkD)">tap the envelope ↑</p>
+  <div class="note" id="note"><div id="noteBody"></div><p class="sig hand" id="nSig"></p>
+    <svg class="sticker" viewBox="0 0 80 140"><use href="#candy"/></svg>
+    <svg class="deco" style="left:-18px;bottom:-16px;width:60px" viewBox="0 0 80 60"><use href="#holly"/></svg></div>
+  <button class="btn after" id="toInvite" data-go="2">there's one more thing… →</button>
+  <figure class="polaroid c side s1"><div class="ph" data-photo="5"></div><figcaption>remember this?</figcaption></figure>
+  <figure class="polaroid a side s3"><div class="ph" data-photo="6"></div><figcaption>my heart ♡</figcaption><svg class="deco" style="left:-14px;top:-22px;width:46px" viewBox="0 0 60 70"><use href="#orn"/></svg></figure>
+</div></section>
+
+<!-- 2 · ARE YOU FREE -->
+<section class="screen" id="s2"><div class="wrap">
+  <figure class="polaroid c" style="--pw:118px"><div class="ph" data-photo="7"></div><figcaption>a date? ♡</figcaption></figure>
+  <span class="chip">🎄 christmas date night 🎄</span>
+  <h2>psst… are you free on</h2>
+  <div class="free"><button class="pill" id="datePill">pick a date 📅</button><h2 style="display:inline">?</h2></div>
+  <p class="sub" id="inviteSub">i'm planning our first christmas date 🎁 tap the date, pls</p>
+  <div class="reveal" id="timeBox">
+    <p class="night">no timings needed… i'm taking your entire night tonight, hee 🎄✨</p>
+    <div class="btnRow"><button class="btn" id="yesBtn">yes, i'm free! 💖</button><button class="btn alt" id="noBtn">not free 😢</button></div>
+  </div>
+</div></section>
+
+<!-- 3 · MENU -->
+<section class="screen" id="s3"><div class="wrap">
+  <span class="chip">✧ the christmas menu ✧</span>
+  <h2>what should we do?</h2>
+  <p class="sub">pick whatever you're feeling — or everything ✨</p>
+  <div class="menu" id="menu"></div>
+  <div class="btnRow"><button class="btn alt" id="allBtn">pick everything, obviously</button><button class="btn" id="lockBtn" disabled>lock it in →</button></div>
+</div></section>
+
+<!-- 4 · TICKET -->
+<section class="screen" id="s4"><div class="wrap">
+  <h2>your christmas date ticket 🎟️</h2>
+  <div class="ticket">
+    <div class="main"><h3>admit one · our first christmas date</h3><div class="who" id="tWho"></div><div class="when" id="tWhen"></div><ul id="tList"></ul>
+      <svg class="deco" style="right:12px;bottom:6px;width:52px" viewBox="0 0 80 60"><use href="#holly"/></svg></div>
+    <div class="strip"><div class="ph" data-photo="1"></div><div class="ph" data-photo="3"></div><div class="ph" data-photo="5"></div><div class="ph" data-photo="7"></div><small>photobooth</small></div>
+  </div>
+  <div class="btnRow"><button class="btn" id="sendBtn">send it to <span id="fromName"></span> 💌</button><button class="btn alt" data-go="3">← change something</button></div>
+  <p class="sub" id="sendNote" style="font-size:.9rem"></p>
+</div></section>
+
+<!-- 5 · END -->
+<section class="screen" id="s5"><div class="wrap">
+  <h1 class="big outline" style="font-size:clamp(2.6rem,11vw,5.4rem)">it's a date!</h1>
+  <p class="since hand">see you tonight, <span id="nick"></span> ♡</p>
+  <figure class="polaroid b" style="--pw:150px"><div class="ph" data-photo="8"></div><figcaption>can't wait ♡</figcaption><svg class="deco" style="right:-14px;top:-20px;width:54px" viewBox="0 0 80 60"><use href="#holly"/></svg></figure>
+  <div class="cd" id="cd"></div>
+  <div class="links" id="links"></div>
+  <button class="btn" id="presentBtn">open your present 🎁</button>
+  <button class="btn alt" id="again" style="font-size:.95rem;padding:9px 20px">start over</button>
+</div></section>
+
+<!-- 6 · PRESENT -->
+<section class="screen" id="s6"><div class="wrap">
+  <div class="gift" id="gift" role="button" tabindex="0" aria-label="unwrap your present">
+    <svg viewBox="0 0 240 250">
+      <rect x="34" y="112" width="172" height="124" rx="8" fill="#2f8f63" stroke="#3b2430" stroke-width="5"/>
+      <rect x="108" y="112" width="24" height="124" fill="#ffd96b" stroke="#3b2430" stroke-width="4"/>
+      <g class="lid"><rect x="22" y="76" width="196" height="46" rx="9" fill="#d33a52" stroke="#3b2430" stroke-width="5"/><rect x="108" y="76" width="24" height="46" fill="#ffd96b" stroke="#3b2430" stroke-width="4"/>
+        <path d="M120 76Q84 34 66 56Q74 80 120 76Q156 34 174 56Q166 80 120 76Z" fill="#ffd96b" stroke="#3b2430" stroke-width="5" stroke-linejoin="round"/><circle cx="120" cy="74" r="10" fill="#e8b93d" stroke="#3b2430" stroke-width="4"/></g>
+      <text x="28" y="40" font-size="26" fill="#ffd96b" class="tw1">✦</text><text x="196" y="52" font-size="22" fill="#d33a52" class="tw2">✦</text><text x="206" y="150" font-size="20" fill="#ffd96b" class="tw3">✦</text>
+    </svg>
+  </div>
+  <p class="hand tap" id="giftHint" style="font-size:2rem;margin:0;color:var(--pinkD)">tap to unwrap, ammu 🎁</p>
+  <div class="pres" id="pres"></div>
+</div></section>
+
+<div id="calModal"><div class="cal" id="cal">
+  <div class="calH"><button class="nav" id="prevM" aria-label="previous month">‹</button><b id="monthT"></b><button class="nav" id="nextM" aria-label="next month">›</button></div>
+  <div class="grid" id="dow"></div><div class="grid" id="days"></div>
+  <p class="calF">psst — only one date is open for booking 🎄</p>
+</div></div>
+<canvas id="confetti"></canvas>
+<div id="toast"></div>
+<script>
+/* ═══════════════════ EDIT ME ═══════════════════ */
+const HER = "Ammu", NICK = "Ammu", FROM = "Vishu";
+
+// the letter (each line = one paragraph)
+const NOTE = [
+  "Merry Christmas, Ammu ❤️",
+  "Our very first one together, and I already feel so lucky.",
+  "You're not my what if, you're my even if. Even when we're tired, even when the days are long and the world feels loud, I'll still choose you. Every. Single. Time.",
+  "Thank you for loving me in all the little ways you probably don't even realise.",
+  "I love you so muchhh.",
+];
+const SIGN = "Your Vishu";
+
+// the present page (your bouquet drawing = photos/image9.png)
+const PRESENT = {
+  title: "for you, ammu ♡",
+  caption: "a bouquet that will never wilt, drawn by me, just for you ♡",
+  left: ["you're not my what if, you're my even if.", "thank you for staying 🥹"],
+  right: ["every. single. time. ♡", "our very first christmas 🎄"],
+  footer: "merry christmas, my love. i love you so muchhh ❤️",
+};
+
+const START_DATE = "";            // the day you got together, like "2026-05-05" → adds a day counter on page 1 ("" = hide)
+const DATE_NIGHT = "2026-12-25";  // the only date she can pick.  "" = whatever day she opens the site
+const WHATSAPP_NUMBER = "919363148266";   // your number, country code + digits only
+const LINKS = { photobooth: "https://lensbooth.app/", games: "", color: "https://koloring.ai/color-together", dinner: "", movie: "" };
+const PHOTO_DIR = "photos/";      // image1.png … image8.png (the two of you) and image9.png (your bouquet drawing)
+const PHOTO_EXTS = ["png", "jpg", "jpeg", "webp", "PNG", "JPG", "JPEG"];
+/* ═══════════════════════════════════════════════ */
+
+const $ = id => document.getElementById(id), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const ACTS = [
+  { id: "photobooth", em: "📸", t: "Online photobooth", d: "silly faces, christmas-card strips, zero mercy" },
+  { id: "games", em: "🎮", t: "Fun games", d: "the ones we collected. loser picks the next song" },
+  { id: "color", em: "🎨", t: "Color together", d: "one canvas, two sets of crayons" },
+  { id: "dinner", em: "🍝", t: "Dinner date", d: "our first christmas dinner: different tables, one call" },
+  { id: "movie", em: "🎬", t: "Movie date", d: "a cozy christmas movie + imaginary popcorn" },
+];
+const state = { acts: new Set() };
+let cur = -1;
+
+$('nick').textContent = NICK; $('fromName').textContent = FROM;
+{
+  const chips = ["7 months ✓", "1st christmas 🎄", "∞ hugs owed"];
+  if (START_DATE) { const [y, m, d] = START_DATE.split('-').map(Number), days = Math.floor((Date.now() - new Date(y, m - 1, d)) / 864e5); if (days > 0) chips[0] = days.toLocaleString() + " days ✓"; }
+  $('heroChips').innerHTML = chips.map(c => `<span class="chip">${c}</span>`).join('');
+}
+
+/* photos: image1.png … with extension fallbacks; cute placeholder if a file is missing */
+function initPhotos() {
+  $$('.ph[data-photo]').forEach(ph => {
+    if (ph.dataset.done) return; ph.dataset.done = 1;
+    const n = ph.dataset.photo, img = new Image(); let i = 0; img.alt = '';
+    img.onload = () => ph.appendChild(img);
+    img.onerror = () => { if (++i < PHOTO_EXTS.length) img.src = `${PHOTO_DIR}image${n}.${PHOTO_EXTS[i]}`; else ph.classList.add('missing'); };
+    img.src = `${PHOTO_DIR}image${n}.${PHOTO_EXTS[0]}`;
+  });
+}
+
+/* ── the present page content ── */
+{
+  const pol = (n, cap, cls, deco = '') => `<figure class="polaroid ${cls}"><div class="ph" data-photo="${n}"></div><figcaption>${cap}</figcaption>${deco}</figure>`;
+  const stk = (t, c, r) => `<div class="sticky ${c}" style="--r:${r}deg">${t}</div>`;
+  const dec = (id, vb, st) => `<svg class="deco" style="${st}" viewBox="${vb}"><use href="#${id}"/></svg>`;
+  $('pres').innerHTML = `
+    <h2 class="hand pHead outline">${PRESENT.title}</h2>
+    <div class="pGrid">
+      <div class="col">${pol(2, 'our first christmas', 'a', dec('holly', '0 0 80 60', 'right:-16px;top:-22px;width:56px'))}${stk(PRESENT.left[0], '', -3)}${pol(4, 'my favourite', 'd')}${stk(PRESENT.left[1] || '', 'pink', 2)}${pol(6, 'always you', 'c', dec('star', '0 0 60 60', 'left:-16px;bottom:-12px;width:42px'))}</div>
+      <div class="pc">
+        <div class="art"><div class="ph" data-photo="9"></div>${dec('star', '0 0 60 60', 'left:-22px;top:-22px;width:52px')}${dec('holly', '0 0 80 60', 'right:-20px;bottom:-24px;width:70px')}${dec('candy', '0 0 80 140', 'right:-24px;top:30px;width:34px')}</div>
+        <p class="cap">${PRESENT.caption}</p>
+        <div class="pRow">${pol(1, 'us ♡', 'b')}${pol(8, 'my person', 'a')}</div>
+      </div>
+      <div class="col">${stk(PRESENT.right[0], 'green', 2)}${pol(3, 'cutie', 'b', dec('orn', '0 0 60 70', 'right:-14px;top:-24px;width:40px'))}${pol(5, 'that smile', 'c')}${stk(PRESENT.right[1] || '', '', -2)}${pol(7, 'ammu ♡', 'd', dec('holly', '0 0 80 60', 'left:-18px;top:-20px;width:54px'))}</div>
+    </div>
+    <p class="cap" style="margin:34px auto 20px;text-align:center">${PRESENT.footer}</p>`;
+}
+initPhotos();
+
+/* snow + garland lights */
+{
+  let h = '';
+  for (let i = 0; i < 46; i++) { const s = 4 + Math.random() * 9; h += `<span class="flake" style="left:${Math.random() * 100}%;width:${s}px;height:${s}px;--sx:${(Math.random() - .5) * 90}px;animation-duration:${8 + Math.random() * 12}s;animation-delay:${-Math.random() * 18}s"></span>`; }
+  for (let i = 0; i < 9; i++) { h += `<span class="flake g" style="left:${Math.random() * 100}%;font-size:${14 + Math.random() * 14}px;--sx:${(Math.random() - .5) * 90}px;animation-duration:${12 + Math.random() * 12}s;animation-delay:${-Math.random() * 20}s">${['✦', '✻', '✧'][i % 3]}</span>`; }
+  $('flakes').innerHTML = h;
+}
+function garland() {
+  const w = innerWidth, n = Math.max(7, Math.round(w / 70)), st = w / n, cols = [['#e04a62', '#ff6b82'], ['#ffd96b', '#ffe58f'], ['#3fb67e', '#6fe0a8'], ['#7ec4ff', '#a6d8ff']];
+  let d = 'M0 5', bulbs = '';
+  for (let i = 0; i < n; i++) {
+    const x0 = i * st, x1 = (i + 1) * st, cx = (x0 + x1) / 2; d += ` Q${cx} 34 ${x1} 5`;
+    [.3, .7].forEach((t, k) => { const m = 1 - t, x = m * m * x0 + 2 * m * t * cx + t * t * x1, y = m * m * 5 + 2 * m * t * 34 + t * t * 5, c = cols[(i * 2 + k) % 4]; bulbs += `<i class="bulb" style="left:${x - 6}px;top:${y + 4}px;--c:${c[0]};--g:${c[1]};animation-delay:${((i * 2 + k) * .37) % 2.6}s"></i>`; });
+  }
+  $('garland').innerHTML = `<svg viewBox="0 0 ${w} 58" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#3b2430" stroke-width="3"/></svg>${bulbs}`;
+}
+garland(); let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(garland, 200); });
+
+/* progress stars + screen switching */
+$('dots').innerHTML = '<i>★</i>'.repeat(7);
+function go(n) {
+  if (n === cur) return;
+  const old = cur >= 0 ? $('s' + cur) : null, nw = $('s' + n);
+  if (old) { old.classList.remove('in'); setTimeout(() => { if (cur !== +old.id.slice(1)) old.classList.remove('show'); }, 520); }
+  nw.classList.add('show'); nw.scrollTop = 0; void nw.offsetWidth; nw.classList.add('in');
+  cur = n; $$('#dots i').forEach((d, i) => d.classList.toggle('on', i === n));
+  if (n === 4) fillTicket(); if (n === 5) fillEnd(); if (n === 6) resetGift();
+}
+document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) go(+g.dataset.go); });
+
+/* tap sparkles */
+document.addEventListener('pointerdown', e => {
+  for (let i = 0; i < 6; i++) {
+    const s = document.createElement('span'); s.className = 'burst'; s.textContent = ['★', '✦', '♥', '✻'][i % 4]; s.style.color = ['#d33a52', '#2f8f63', '#e8a91c', '#d33a52'][i % 4];
+    s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px';
+    const a = Math.random() * 6.28, r = 40 + Math.random() * 50; s.style.setProperty('--x', Math.cos(a) * r + 'px'); s.style.setProperty('--y', Math.sin(a) * r - 30 + 'px'); s.style.setProperty('--r', (Math.random() - .5) * 90 + 'deg');
+    document.body.appendChild(s); setTimeout(() => s.remove(), 1000);
+  }
+});
+
+/* toast + confetti */
+let tt; function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2400); }
+const cv = $('confetti'), cx = cv.getContext('2d'); let parts = [], raf = 0;
+function confetti(n = 150) {
+  cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio;
+  const cols = ['#d33a52', '#2f8f63', '#ffd96b', '#ffffff', '#7ec4ff', '#ef7d8f'];
+  for (let i = 0; i < n; i++) parts.push({ x: innerWidth / 2 + (Math.random() - .5) * 140, y: innerHeight * .62, vx: (Math.random() - .5) * 17, vy: -Math.random() * 18 - 6, r: Math.random() * 6 + 4, c: cols[i % 6], rot: Math.random() * 6, vr: (Math.random() - .5) * .4, h: Math.random() < .3, life: 0 });
+  if (!raf) loop();
+}
+function loop() {
+  cx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); cx.clearRect(0, 0, innerWidth, innerHeight);
+  parts = parts.filter(p => p.y < innerHeight + 30 && p.life < 280);
+  parts.forEach(p => { p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life++; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot); cx.fillStyle = p.c; if (p.h) { cx.font = p.r * 3 + 'px sans-serif'; cx.fillText('★', 0, 0); } else { cx.strokeStyle = 'rgba(59,36,48,.35)'; cx.lineWidth = 1; cx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); cx.strokeRect(-p.r, -p.r / 2, p.r * 2, p.r); } cx.restore(); });
+  raf = parts.length ? requestAnimationFrame(loop) : 0; if (!raf) cx.clearRect(0, 0, innerWidth, innerHeight);
+}
+
+/* ── envelope → typed letter (tap the letter to skip the typing) ── */
+const env = $('env'); let opened = false, skip = false;
+function openEnv() {
+  if (opened) return; opened = true; env.classList.add('open'); $('tapHint').style.display = 'none'; $('noteChip').textContent = '♡ for you ♡';
+  setTimeout(() => { env.classList.add('gone'); $('note').classList.add('on'); confetti(70); typeNote(); }, 1500);
+}
+env.addEventListener('click', openEnv); env.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnv(); } });
+$('note').addEventListener('click', () => { skip = true; });
+async function typeNote() {
+  const body = $('noteBody'), sleep = ms => new Promise(r => setTimeout(r, ms));
+  for (const line of NOTE) {
+    const p = document.createElement('p'); body.appendChild(p); p.classList.add('cursor');
+    for (const ch of [...line]) { p.textContent += ch; if (!skip) await sleep(24); }
+    p.classList.remove('cursor'); if (!skip) await sleep(220);
+  }
+  const s = $('nSig'); s.classList.add('cursor'); for (const ch of [...SIGN]) { s.textContent += ch; if (!skip) await sleep(40); } s.classList.remove('cursor');
+  $('toInvite').classList.add('on');
+}
+
+/* ── calendar: only the chosen night can be picked ── */
+const today = new Date(), night = DATE_NIGHT ? new Date(...DATE_NIGHT.split('-').map((v, i) => i === 1 ? v - 1 : +v)) : new Date(today.getFullYear(), today.getMonth(), today.getDate());
+const same = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+const fmtShort = d => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+const isTonight = same(night, today);
+let view = new Date(night.getFullYear(), night.getMonth(), 1);
+$('dow').innerHTML = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(d => `<div class="dow">${d}</div>`).join('');
+function renderCal() {
+  $('monthT').textContent = view.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  const first = new Date(view.getFullYear(), view.getMonth(), 1).getDay(), n = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate(); let h = '';
+  for (let i = 0; i < first; i++) h += '<button class="day blank" tabindex="-1"></button>';
+  for (let d = 1; d <= n; d++) { const ok = same(new Date(view.getFullYear(), view.getMonth(), d), night); h += `<button class="day${ok ? ' ok' : ''}" data-ok="${ok ? 1 : 0}">${d}${ok ? `<small>${isTonight ? 'tonight' : 'this one'}</small>` : ''}</button>`; }
+  $('days').innerHTML = h;
+}
+$('prevM').onclick = () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); renderCal(); };
+$('nextM').onclick = () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); renderCal(); };
+$('datePill').onclick = () => { view = new Date(night.getFullYear(), night.getMonth(), 1); renderCal(); $('calModal').classList.add('on'); };
+$('calModal').addEventListener('click', e => { if (e.target === $('calModal')) $('calModal').classList.remove('on'); });
+$('days').addEventListener('click', e => {
+  const b = e.target.closest('.day'); if (!b || b.classList.contains('blank')) return;
+  if (b.dataset.ok !== '1') { const c = $('cal'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); toast(isTonight ? "that day's not on the menu — only tonight 💕" : "only the highlighted day is open 💕"); return; }
+  $('calModal').classList.remove('on'); const p = $('datePill'); p.classList.add('set'); p.textContent = (isTonight ? 'tonight · ' : '') + fmtShort(night) + ' ✨';
+  $('inviteSub').textContent = "yay!! one more thing 🥹"; $('timeBox').classList.add('on'); confetti(80);
+});
+$('yesBtn').onclick = () => { confetti(140); setTimeout(() => go(3), 500); };
+
+/* the "no" button: it never runs away — it just makes YES bigger and bigger */
+const noBtn = $('noBtn'), yesBtn = $('yesBtn'), noMsgs = ["not free 😢", "are you sure? 🥺", "pls pls 🥹", "santa is watching 👀", "it's christmas!! 🎄", "ok the other button 👉"]; let noN = 0;
+noBtn.addEventListener('click', () => {
+  noN++; noBtn.textContent = noMsgs[Math.min(noN, noMsgs.length - 1)];
+  const cap = innerWidth < 600 ? 2.7 : 4.2, fs = Math.min(1.15 + noN * 0.45, cap);
+  yesBtn.style.fontSize = fs + 'rem'; yesBtn.style.padding = `${13 + noN * 5}px ${28 + noN * 10}px`; yesBtn.style.maxWidth = '100%';
+  if (fs >= 2.4) yesBtn.style.width = '100%';
+});
+
+/* ── the menu ── */
+$('menu').innerHTML = ACTS.map(a => `<button class="act" data-id="${a.id}"><i class="ck">✓</i><span class="em">${a.em}</span><b>${a.t}</b><span class="d">${a.d}</span></button>`).join('');
+function syncMenu() { $$('.act').forEach(b => b.classList.toggle('sel', state.acts.has(b.dataset.id))); $('lockBtn').disabled = !state.acts.size; $('allBtn').textContent = state.acts.size === ACTS.length ? 'ok maybe not everything' : 'pick everything, obviously'; }
+$('menu').addEventListener('click', e => { const b = e.target.closest('.act'); if (!b) return; const id = b.dataset.id; state.acts.has(id) ? state.acts.delete(id) : state.acts.add(id); syncMenu(); });
+$('allBtn').onclick = () => { state.acts.size === ACTS.length ? state.acts.clear() : ACTS.forEach(a => state.acts.add(a.id)); syncMenu(); if (state.acts.size) confetti(40); };
+$('lockBtn').onclick = () => go(4);
+
+/* ── ticket + sending ── */
+const chosen = () => ACTS.filter(a => state.acts.has(a.id));
+const whenText = () => (isTonight ? 'tonight · ' : '') + fmtShort(night) + ' · the whole night';
+function fillTicket() {
+  $('tWho').textContent = 'for ' + HER + ' ♡'; $('tWhen').textContent = whenText();
+  $('tList').innerHTML = chosen().map(a => `<li>${a.em} ${a.t}</li>`).join('');
+  $('sendNote').textContent = WHATSAPP_NUMBER ? `this opens WhatsApp with your answer ready for ${FROM}` : `this sends your answer to ${FROM}`;
+}
+function message() {
+  const when = isTonight ? 'tonight (' + fmtShort(night) + ')' : 'on ' + fmtShort(night);
+  return `Yes ${FROM}!! I'm free ${when}, take my whole night 🎄💖\nOur first Christmas date plan:\n${chosen().map(a => `${a.em} ${a.t}`).join('\n')}\n— ${HER} ♡`;
+}
+async function copyText(t) { try { await navigator.clipboard.writeText(t); } catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (_) { } a.remove(); } }
+$('sendBtn').onclick = async () => {
+  const text = message();
+  if (WHATSAPP_NUMBER) { window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank'); go(5); }
+  else if (navigator.share) { try { await navigator.share({ text }); go(5); } catch (e) { } }
+  else { await copyText(text); toast(`copied! paste it to ${FROM} 💌`); go(5); }
+};
+
+/* ── the end → the present ── */
+function fillEnd() {
+  confetti(200); setTimeout(() => confetti(120), 700);
+  $('cd').textContent = (isTonight ? 'tonight' : fmtShort(night)) + " · the whole night is ours 🎄";
+  $('links').innerHTML = chosen().filter(a => LINKS[a.id]).map(a => `<a class="btn mint" target="_blank" rel="noopener" href="${LINKS[a.id]}" style="text-decoration:none;font-size:1rem;padding:10px 20px">${a.em} ${a.t}</a>`).join('');
+}
+$('presentBtn').onclick = () => go(6);
+$('again').onclick = () => { state.acts.clear(); syncMenu(); go(2); };
+
+function resetGift() { $('gift').classList.remove('open', 'gone'); $('pres').classList.remove('on'); $('giftHint').style.display = ''; }
+function openGift() {
+  const g = $('gift'); if (g.classList.contains('open')) return; g.classList.add('open'); $('giftHint').style.display = 'none'; confetti(170);
+  setTimeout(() => { g.classList.add('gone'); $('pres').classList.add('on'); $('s6').scrollTop = 0; confetti(120); }, 1100);
+}
+$('gift').addEventListener('click', openGift); $('gift').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGift(); } });
+
+go(0);
+</script>
+</body>
+</html>
